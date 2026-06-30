@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tochka-yasnosti-head-ct"
+version = "0.1.0"
+description = "Head CT pipeline by Tochka Yasnosti with preserved model architecture."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "numpy>=2.0",
+  "scipy>=1.15",
+  "pandas>=2.3",
+  "pyyaml>=6.0",
+  "tqdm>=4.67",
+  "matplotlib>=3.10",
+  "scikit-learn>=1.7",
+  "torch>=2.11",
+  "torchvision>=0.26",
+  "lightning>=2.5",
+  "lightly>=1.5",
+  "batchgenerators>=0.25",
+  "FrEIA>=0.2",
+  "joblib>=1.5",
+  "glob2>=0.7",
+  "tensorboard>=2.20",
+]
+
+[project.optional-dependencies]
+preprocess = [
+  "SimpleITK>=2.5",
+  "torchio>=1.0",
+  "seaborn>=0.13",
+  "ndpatch",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = [
+  "algo",
+  "config",
+  "data_aug",
+  "datamodules",
+  "latent_gen",
+  "metrics",
+  "models",
+  "pyutils",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.15.20",
+]

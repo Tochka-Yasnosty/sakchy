@@ -1,0 +1,33 @@
+accelerator: auto
+accumulate_grad_batches: 1
+benchmark: true
+check_val_every_n_epoch: 1
+default_root_dir: null
+deterministic: false
+fast_dev_run: false
+devices: auto
+gradient_clip_val: 0
+limit_test_batches: 1.0
+limit_train_batches: 1.0
+limit_val_batches: 1.0
+log_every_n_steps: 50
+logger: true
+max_epochs: 100 #100
+max_steps: -1
+min_epochs: 1
+min_steps: null
+num_nodes: 1
+num_workers: 8 #8
+overfit_batches: 0.0
+precision: 32-true
+prepare_data_per_node: true
+profiler: null
+enable_checkpointing: true
+enable_model_summary: true
+enable_progress_bar: true
+reload_dataloaders_every_n_epochs: 0
+resume_from_checkpoint: null
+single_class: true
+strategy: auto
+sync_batchnorm: false
+val_check_interval: 1.0

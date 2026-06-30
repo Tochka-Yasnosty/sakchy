@@ -1,0 +1,69 @@
+import os
+
+import lightning.pytorch as pl
+
+from algo.lightning_compat import fit_kwargs, trainer_kwargs
+from algo.model import get_args, get_experiment
+from config.paths import glob_conf
+from datamodules.brain_module import BrainDataModule
+## To exchange datasets, replace BrainDataModule with another PL DataModule
+
+
+def main(args):
+    exp_name = args.experiment +"-"+ args.model_type
+    
+
+    if args.experiment in ['simclr', 'nnclr']:
+        args.double_headed=True
+        if args.mask_type is None:
+            args.mask_type='noise'
+
+    
+    else:
+        raise NotImplementedError
+
+    if args.experiment == 'flow':
+        args.gradient_clip_val = 10.
+
+    # Initialize logger
+    logdir = os.path.join(glob_conf['logpath'], 'pretext', args.dataset, exp_name)
+
+
+    logger = pl.loggers.TensorBoardLogger(logdir, name=args.name, version=args.version)
+
+    # Initialize Trainer & Write logger to Trainer
+    ckpt_callback = pl.callbacks.ModelCheckpoint(monitor='val/loss', mode='min') #, every_n_train_steps=10, save_last=True) #delete every_n_train_steps and save_last
+    trainer = pl.Trainer(**trainer_kwargs(args, logger=logger, callbacks=[ckpt_callback]))
+
+
+    # Initialize Data
+    dm = BrainDataModule(**vars(args))
+    dm.prepare_data()
+    args.num_workers = dm.get_workers_for_current_node()
+    print(args)
+
+    train_loader, val_loader = dm.train_dataloader()
+
+    #loader_dict = {'train':dm.train_dataloader()[0], 'val':dm.train_dataloader()[1], 'test':dm.test_dataloader()}
+    loader_dict = {'train':train_loader, 'val':val_loader, 'test':dm.test_dataloader()}
+
+    args.num_samples = len(loader_dict['train'])*args.batch_size
+
+    #Initialize Model
+    experiment = get_experiment(args)
+    trainer.fit(
+        model=experiment,
+        train_dataloaders=loader_dict['train'],
+        val_dataloaders=loader_dict['val'],
+        **fit_kwargs(args),
+    )
+    print(logger.log_dir)
+    #return experiment.logger.log_dir
+    return logger.log_dir
+
+
+
+if __name__ == "__main__":
+    args = get_args(BrainDataModule)
+    path = main(args)
+    print(path)

@@ -1,0 +1,3 @@
+# Project defaults (Tochka Yasnosti)
+datapath: "./data/head_ct"
+logpath: "./logs/head_ct"
