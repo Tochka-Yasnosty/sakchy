@@ -1,4 +1,21 @@
-# Head CT Classification
+# ClearBrain CT Gatekeeper
+
+**Кодовое название: Sentinel.**  
+Проект компании [«Точка Ясности»](https://github.com/Tochka-Yasnosty).
+
+Экспериментальный контроль входных КТ головного мозга с self-supervised encoder и one-class моделями, включая GMM.
+
+## Статус и место в проектах компании
+
+Исследовательский компонент КТ-направления, связанный с [clearbrain-ct-research](https://github.com/Tochka-Yasnosty/clearbrain-ct-research). Решения pass/reject являются выходом эксперимента, а не подтверждением клинической пригодности исследования.
+
+## Репозиторий
+
+- Текущий адрес: https://github.com/Tochka-Yasnosty/clearbrain-ct-gatekeeper
+- Прежнее имя: `qamaletdinov/headct-ssl-gmm-gatekeeper`. История Git сохранена при переносе.
+- Кодовое название используется для внутреннего обозначения проекта; имя пакета и команды запуска определяются технической документацией ниже.
+
+## Техническая документация
 
 
 ## Формат данных
